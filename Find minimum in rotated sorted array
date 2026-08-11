@@ -1,0 +1,25 @@
+class Solution(object):
+    def findMin(self, nums):
+        """
+        :type nums: List[int]
+        :rtype: int
+        """
+        n=len(nums)
+        l,h=0,n-1
+
+        if nums[l]<=nums[h]:
+            return nums[l]
+        while l<=h:
+            mid=l+(h-l)//2
+            i=(mid-1+n)%n
+            j=(mid+1)%n
+
+            if nums[mid]<nums[i] and nums[mid]<nums[j]:
+                return nums[mid]
+
+            if nums[mid]<nums[h]:
+                h=mid-1
+
+            else: 
+                l=mid+1
+        
