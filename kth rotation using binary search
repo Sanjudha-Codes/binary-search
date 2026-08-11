@@ -1,0 +1,22 @@
+class Solution:
+    def findKRotation(self, arr):
+       
+        n=len(arr)
+        l,h=0,n-1
+        
+        if arr[l]<=arr[h]:
+            return l
+            
+        while l<=h:
+            mid=l+(h-l)//2
+            i=(mid-1+n)%n
+            j=(mid+1)%n
+            
+            if arr[mid]<arr[i] and arr[mid]<arr[j]:
+                return mid
+                
+            if arr[mid]<=arr[h]:
+                h=mid-1
+            else:
+                l=mid+1
+        
