@@ -1,0 +1,27 @@
+class Solution(object):
+    def findPeakElement(self, nums):
+        """
+        :type nums: List[int]
+        :rtype: int
+        """
+        n=len(nums)
+        i,j=0,n-1
+
+        if n==1:
+            return 0 //if the array has one element
+
+        while(i<=j):
+            mid=(i+j)//2
+
+            if mid==0:
+                return j if nums[j]>nums[i] else i //for edge case
+
+            if mid == n-1:
+                return j if nums[j]>nums[i] else j  //for edge case  
+
+            if nums[mid]>nums[mid-1] and nums[mid]>nums[mid+1]:
+                return mid
+            if nums[mid]>nums[mid-1]:
+                i=mid+1
+            else:
+                j=mid-1       
