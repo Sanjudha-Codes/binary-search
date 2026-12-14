@@ -1,0 +1,30 @@
+class Solution(object):
+    def getdays(self,weights,cap):
+        sum=0
+        dday=1
+        for weight in weights:
+            if sum+weight<=cap:
+                sum=sum+weight
+            else:
+                sum=weight
+                dday+=1
+        return dday
+
+    def shipWithinDays(self, weights, days):
+        """
+        :type weights: List[int]
+        :type days: int
+        :rtype: int
+        """
+        i,j= max(weights), sum(weights)
+        ans=i
+        
+        while i<=j:
+            mid=(i+j)//2
+            day=self.getdays(weights,mid)
+            if day<=days:
+                ans=mid
+                j=mid-1
+            else:
+                i=mid+1    
+        return ans
